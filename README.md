@@ -1,60 +1,80 @@
 # Retail Sales Performance Dashboard
-An interactive retail sales dashboard developed using **Microsoft Excel** and **Tableau Desktop** to analyze sales performance, identify business trends, and monitor key performance indicators (KPIs) throughout 2025.
 
-## Project Overview
+An interactive retail sales dashboard developed using **Microsoft Excel and Tableau Desktop** to analyze transaction performance, monitor key business performance indicators, and identify sales patterns across product categories, regions, and order statuses.
 
-This project focuses on analyzing retail transaction data from January to December 2025. The analysis aims to transform raw transaction data into actionable business insights through data preparation, exploratory data analysis, and interactive data visualization.
-The dashboard provides insights into overall sales performance, monthly sales trends, product category contributions, regional performance, and order status distribution.
+Live Demo: https://public.tableau.com/shared/4YCJ8CSFG?:display_count=n&:origin=viz_share_link
 
-## Project Objectives
+## 1. Introduction
 
-- Analyze overall retail sales performance using key performance indicators.
-- Identify monthly sales trends and fluctuations.
-- Evaluate sales contributions across product categories.
-- Compare sales performance across geographical regions.
-- Analyze order status distribution to understand transaction outcomes.
-- Build an interactive dashboard to support data-driven decision-making.
+Retail businesses generate transaction data that can provide valuable insights into sales performance, customer purchasing activity, and operational outcomes.
 
-## Tools & Technologies
+This project focuses on analyzing retail transaction data throughout 2025. The analysis transforms raw transaction records into structured, analysis-ready data and presents the results through an interactive Tableau dashboard.
 
-| Tools | Usage |
-|---|---|
-| Microsoft Excel | Data preparation, cleaning, and validation |
-| Tableau Desktop | Data visualization and interactive dashboard development |
+The dashboard provides an overview of overall sales performance, monthly sales trends, product category contributions, regional performance, and order status distribution.
 
-## Dataset Overview
+## 2. Problem Statement
 
-The project uses a simulated retail transaction dataset with the following characteristics:
+The business needs to understand several aspects of its retail performance:
+
+- How much net sales revenue was generated during the analysis period?
+- How do sales fluctuate from month to month?
+- Which product categories contribute the most to total net sales?
+- Which geographical regions generate the highest sales?
+- What proportion of transactions are completed, cancelled, pending, or returned?
+- How can these metrics be presented through an interactive dashboard to support business monitoring?
+
+## 3. Skills Demonstrated
+
+- Data cleaning and validation using Microsoft Excel
+- Data preparation and data processing
+- Exploratory Data Analysis (EDA)
+- KPI development and calculation
+- Business performance analysis
+- Data visualization using Tableau Desktop
+- Interactive dashboard development
+- Business insight generation and interpretation
+
+## 4. Data Overview
+
+The project uses a simulated retail transaction dataset covering January–December 2025.
+
+### Dataset Summary
 
 | Attribute | Description |
 |---|---:|
 | Total Transactions | 1,500 |
-| Analysis Period | January – December 2025 |
+| Analysis Period | January–December 2025 |
 | Products | 50 |
 | Product Categories | 5 |
 | Customers | 250 |
 | Regions | 6 |
 
-The dataset contains transaction-related information, including order dates, product details, quantities, prices, sales channels, payment methods, regions, and order statuses.
+The dataset contains transaction-related information, including:
 
-## Data Preparation
+- Order IDs and transaction dates
+- Product IDs, product names, and categories
+- Customer information
+- Product quantities and unit prices
+- Net sales values
+- Sales channels and payment methods
+- Branches and geographical regions
+- Order statuses
 
-Data preparation was conducted using Microsoft Excel before connecting the processed dataset to Tableau.
+## 5. Data Preparation
 
-The process included:
+Data preparation was performed using Microsoft Excel before the dataset was connected to Tableau Desktop.
 
-1. Reviewing the dataset structure and relevant variables.
+The preparation process included:
+
+1. Reviewing the dataset structure and identifying relevant variables.
 2. Checking data completeness and consistency.
-3. Validating product information and transaction values.
-4. Ensuring appropriate data types and formats.
-5. Preparing the processed dataset for visualization in Tableau.
+3. Validating product information and transaction-related values.
+4. Ensuring appropriate data types and formats for date, numerical, and categorical variables.
+5. Preparing the processed dataset for visualization and analysis in Tableau.
 
-## Dashboard Preview
-<img width="1161" height="733" alt="image" src="https://github.com/user-attachments/assets/c04feff1-37b5-4ade-a3d5-35528652d14d" />
+## 6. Key Performance Indicators (KPIs)
 
-Dashboard Overview: https://public.tableau.com/shared/RK7MCZTS4?:display_count=n&:origin=viz_share_link
-
-### 1. Key Performance Indicators (KPIs)
+Four primary KPIs were developed to monitor overall retail sales performance.
 
 | KPI | Result |
 |---|---:|
@@ -63,18 +83,58 @@ Dashboard Overview: https://public.tableau.com/shared/RK7MCZTS4?:display_count=n
 | Completed Orders | 1,181 |
 | Average Order Value | Rp617,496 |
 
-### 2. Monthly Net Sales Trend
+### KPI Definitions
 
-Analyzes monthly net sales performance throughout 2025.
+**Total Net Sales**
 
-**Key findings:**
+Calculates the total net sales generated from retail transactions.
+
+```text
+Total Net Sales = SUM(Net Sales)
+```
+
+**Total Orders**
+
+Counts the distinct number of order IDs.
+
+```text
+Total Orders = COUNTD(Order ID)
+```
+
+**Completed Orders**
+
+Counts distinct orders with a Completed status.
+
+```text
+Completed Orders =
+COUNTD(IF Order Status = "Completed"
+THEN Order ID END)
+```
+
+**Average Order Value (AOV)**
+
+Calculates the average net sales value per completed order.
+
+```text
+AOV = Total Net Sales / Completed Orders
+```
+
+## 7. Analysis & Visualization
+
+The dashboard consists of four main analytical visualizations.
+
+### 7.1 Monthly Net Sales Trend
+
+A line chart was developed to monitor monthly net sales fluctuations throughout 2025.
+
+**Key Findings:**
 - December recorded the highest monthly net sales.
 - July recorded the lowest monthly net sales.
-- Sales fluctuated throughout the year.
+- Sales fluctuated throughout the year, indicating variations in monthly retail performance.
 
-### 3. Net Sales by Product Category
+### 7.2 Net Sales by Product Category
 
-Compares net sales contributions across five product categories.
+A horizontal bar chart compares net sales contributions across five product categories.
 
 | Product Category | Net Sales |
 |---|---:|
@@ -84,14 +144,14 @@ Compares net sales contributions across five product categories.
 | Beauty | Rp75,556,000 |
 | Groceries | Rp37,368,000 |
 
-**Key findings:**
+**Key Findings:**
 - Electronics generated the highest net sales.
 - Fashion ranked second, followed by Home & Living.
 - Groceries recorded the lowest net sales.
 
-### 4. Net Sales by Region
+### 7.3 Net Sales by Region
 
-Evaluates sales performance across six geographical regions.
+A bar chart was developed to compare sales performance across six geographical regions.
 
 | Region | Net Sales |
 |---|---:|
@@ -102,14 +162,14 @@ Evaluates sales performance across six geographical regions.
 | Sulawesi | Rp66,214,000 |
 | West Java | Rp51,594,000 |
 
-**Key findings:**
-- Jabodetabek recorded the highest net sales contribution.
+**Key Findings:**
+- Jabodetabek recorded the highest net sales.
 - Central Java and East Java ranked second and third.
 - West Java recorded the lowest net sales.
 
-### 5. Order Status Distribution
+### 7.4 Order Status Distribution
 
-Analyzes the distribution of transactions based on their order status.
+A donut chart was developed to visualize transaction outcomes based on order status.
 
 | Order Status | Orders | Percentage |
 |---|---:|---:|
@@ -119,43 +179,69 @@ Analyzes the distribution of transactions based on their order status.
 | Returned | 79 | 5.27% |
 | **Total** | **1,500** | **100%** |
 
-**Key findings:**
+**Key Findings:**
 - Completed orders accounted for 78.73% of total transactions.
 - Cancelled orders represented 8.87%.
-- Pending and returned orders accounted for 7.13% and 5.27%, respectively.
+- Pending and Returned orders accounted for 7.13% and 5.27%, respectively.
 
-## Key Business Insights
+## 8. Dashboard Design & Interactivity
 
-Based on the dashboard analysis, several insights can be identified:
+The final dashboard integrates the four KPI indicators and four analytical visualizations into a single interactive reporting interface.
 
-1. **Product Performance:** Electronics is the leading product category, contributing the largest share of total net sales.
-2. **Regional Performance:** Jabodetabek is the strongest sales region, indicating its significant contribution to overall revenue.
-3. **Monthly Performance:** Sales fluctuate throughout the year, with December recording the highest monthly sales.
-4. **Order Management:** Although most transactions were completed, cancelled, pending, and returned orders represent potential areas for further operational evaluation.
+### Dashboard Components
+<img width="1154" height="708" alt="Retail Sales Dashboard" src="https://github.com/user-attachments/assets/ddd995a3-aecf-4b3e-b59b-cd9a4c7ae02d" />
 
-## Dashboard Interactivity
+| Component | Purpose |
+|---|---|
+| KPI Overview | Displays overall sales performance indicators |
+| Monthly Net Sales Trend | Monitors monthly sales fluctuations |
+| Product Category Analysis | Compares sales contributions by category |
+| Regional Sales Analysis | Identifies differences in regional performance |
+| Order Status Distribution | Monitors transaction outcomes |
 
-The dashboard includes interactive filters that allow users to explore sales performance based on:
+### Interactive Filters
 
-- Product Category
-- Region
-- Order Status
+The dashboard includes three interactive filters:
 
-These filters enable users to examine different segments of the retail business and compare their performance.
+- **Category:** Explore sales performance by product category.
+- **Region:** Analyze sales across geographical regions.
+- **Order Status:** Examine transaction performance based on order outcomes.
 
-## 🚀 Project Outcomes & Skills Demonstrated
-Through this project, I developed practical skills in:
+These filters allow users to explore different data segments and evaluate sales performance dynamically.
 
-- Data Cleaning and Validation
-- Data Preparation
-- Exploratory Data Analysis (EDA)
-- KPI Development
-- Business Performance Analysis
-- Data Visualization
-- Interactive Dashboard Development
-- Business Insight Generation
+## 9. Business Insights
 
-## ⚠️ Project Limitations
-- The dataset is simulated and does not represent actual company transactions.
-- The analysis focuses on descriptive analytics and historical sales performance.
-- The findings identify patterns and relationships but do not establish causal relationships or predict future sales.
+Based on the dashboard analysis, several business insights can be identified:
+
+1. **Product Performance:** Electronics is the leading product category and contributes the largest share of total net sales.
+2. **Regional Performance:** Jabodetabek is the strongest sales region, indicating its significant contribution to overall retail revenue.
+3. **Sales Trends:** Monthly sales fluctuate throughout the year, with December recording the highest sales.
+4. **Order Management:** Although most transactions are completed, cancelled, pending, and returned orders represent opportunities for further operational evaluation.
+
+These findings can help businesses monitor sales performance, evaluate regional contributions, and identify areas requiring further investigation.
+
+## 10. Conclusion
+
+This project demonstrates how retail transaction data can be transformed into meaningful business insights through data preparation, KPI development, exploratory analysis, and interactive data visualization.
+
+By combining Microsoft Excel for data preparation and Tableau Desktop for dashboard development, the project provides an accessible overview of retail sales performance and supports data-driven business monitoring.
+
+The project strengthened practical skills in data processing, business analysis, KPI development, data visualization, and interactive dashboard design.
+
+## 11. Project Contents
+
+The repository contains the following project deliverables:
+
+- `README.md` — Project documentation.
+- `dashboard/` — Final Tableau dashboard screenshot and packaged workbook.
+- `dataset/` — Dataset documentation.
+- `documentation/` — Detailed project report in PDF format.
+
+---
+
+**Project Category:** Data Analytics & Business Intelligence  
+**Tools:** Microsoft Excel, Tableau Desktop  
+**Analysis Period:** January–December 2025  
+**Dataset:** Simulated Retail Transaction Dataset
+
+*Note: This is an independent portfolio project using simulated data for educational and demonstration purposes. The dataset does not represent actual company transactions.*
