@@ -52,7 +52,7 @@ The process included:
 ## Dashboard Preview
 <img width="1161" height="733" alt="image" src="https://github.com/user-attachments/assets/c04feff1-37b5-4ade-a3d5-35528652d14d" />
 
-The dashboard consists of four main KPI indicators and four analytical visualizations.
+Dashboard Overview: https://public.tableau.com/shared/RK7MCZTS4?:display_count=n&:origin=viz_share_link
 
 ### 1. Key Performance Indicators (KPIs)
 
